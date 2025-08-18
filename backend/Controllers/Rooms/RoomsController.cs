@@ -1,7 +1,5 @@
-﻿using backend.Model.DTO;
-using backend.Service;
-using backend.Service.RoomsServices;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using TaskStream.Contract.Service.RoomsServices;
 
 namespace backend.Controllers.Rooms;
 

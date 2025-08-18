@@ -1,12 +1,12 @@
-using backend.Model.DTO;
-using backend.Repository;
-using backend.Repository.InMemoryRepository;
-using backend.Repository.RoomRepository;
-using backend.Repository.SqliteDynamicRepository;
-using backend.Service;
-using backend.Service.ColumnDataServices;
-using backend.Service.RoomsServices;
-using backend.Service.TaskService;
+using TaskStream.Contract.Model.DTO;
+using TaskStream.Contract.Repository;
+using TaskStream.Contract.Service;
+using TaskStream.Contract.Service.RoomsServices;
+using TaskStream.Repository.RoomRepository;
+using TaskStream.Repository.SqliteDynamicRepository;
+using TaskStream.Service.ColumnDataServices;
+using TaskStream.Service.RoomsServices;
+using TaskStream.Service.TaskService;
 
 var builder = WebApplication.CreateBuilder(args);
 
