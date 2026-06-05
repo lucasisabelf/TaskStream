@@ -23,7 +23,7 @@ builder.Services.AddScoped<IRepository<TaskDTO>>(sp =>
     var roomName = httpContext?.Request.RouteValues["roomName"]?.ToString();
 
     if (string.IsNullOrWhiteSpace(roomName))
-        throw new Exception("roomName não foi fornecido na URL.");
+        throw new Exception("roomName nï¿½o foi fornecido na URL.");
 
     return new TaskSqLiteRepository(roomName);
 });
@@ -37,7 +37,7 @@ builder.Services.AddScoped<IRepository<ColumnsDataDTO>>(sp =>
     var roomName = httpContext?.Request.RouteValues["roomName"]?.ToString();
 
     if (string.IsNullOrWhiteSpace(roomName))
-        throw new Exception("roomName não foi fornecido na URL.");
+        throw new Exception("roomName nï¿½o foi fornecido na URL.");
 
     return new ColumnSqLiteRepository(roomName);
 });
@@ -65,8 +65,7 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// Swagger
-if (true)
+if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();

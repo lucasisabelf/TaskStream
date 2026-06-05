@@ -55,19 +55,11 @@ namespace TaskStream.Repository.InMemoryRepository
             return Task.FromResult(op);
         }
 
-        public Task<ColumnsDataDTO> DeleteAsync(int id)
+        public async Task<ColumnsDataDTO> DeleteAsync(int id)
         {
-            ColumnsDataDTO op = null;
-            try
-            {
-                op = GetByIdAsync( id).Result;
-                Columns.Remove(op);
-            }
-            catch (KeyNotFoundException)
-            {
-                throw new KeyNotFoundException($"Column with ID {id} not found.");
-            }
-            return Task.FromResult(op);
+            var op = await GetByIdAsync(id);
+            Columns.Remove(op);
+            return op;
         }
 
 

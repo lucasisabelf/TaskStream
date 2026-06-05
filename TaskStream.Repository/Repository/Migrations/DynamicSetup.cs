@@ -52,8 +52,7 @@ public static class DynamicSetup
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Erro ao criar banco de dados: {ex.Message}");
-            return "";
+            throw new InvalidOperationException($"Falha ao criar banco de dados para sala '{roomName}': {ex.Message}", ex);
         }
     }
 
